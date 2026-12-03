@@ -1,6 +1,7 @@
 name: Deploy React App to GitHub Pages
 
 on:
+  workflow_dispatch: {}
   push:
     branches: [ main ]
 
@@ -45,6 +46,12 @@ jobs:
 
     - name: Build React app
       run: npm run build
+
+    - name: Include CityFlow in the published portfolio
+      run: |
+        mkdir -p build/cityflow
+        curl --fail --show-error --silent --location --retry 3 https://raw.githubusercontent.com/sasinkg/cityflow/main/docs/index.html --output build/cityflow/index.html
+        test -s build/cityflow/index.html
 
     - name: Setup Pages
       uses: actions/configure-pages@v4
